@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GODS GIFT RMD TAGAR — Automated XAUUSD Trading</title>
+<meta name="description" content="GODS GIFT RMD TAGAR for MetaTrader 5. Automated XAUUSD trading with Fibonacci entry, M5 candle confirmation, risk-based lot sizing, SL/TP and trailing protection.">
+<style>
+:root{
+  --bg:#07090d; --panel:#10141b; --panel2:#0c1016; --text:#f5f7fa;
+  --muted:#9ba5b4; --gold:#e7b84b; --gold2:#ffd978; --line:#202733;
+  --green:#45d483; --red:#ff6b6b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 75% 5%,#242014 0,#07090d 32%);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;line-height:1.6}
+a{text-decoration:none;color:inherit}
+.container{width:min(1120px,92%);margin:auto}
+nav{position:sticky;top:0;z-index:20;background:rgba(7,9,13,.82);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.06)}
+.navin{height:70px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:900;letter-spacing:.12em}.logo span{color:var(--gold)}
+.navlinks{display:flex;gap:24px;color:#b9c1cc;font-size:14px}
+.navlinks a:hover{color:white}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border-radius:12px;font-weight:800;border:1px solid var(--gold);transition:.2s}
+.btn.gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#17130a;box-shadow:0 10px 35px rgba(231,184,75,.16)}
+.btn.gold:hover{transform:translateY(-2px)}
+.btn.dark{border-color:#303845;background:#11161d;color:white}
+.hero{padding:90px 0 75px;display:grid;grid-template-columns:1.2fr .8fr;gap:55px;align-items:center}
+.badge{display:inline-flex;padding:7px 11px;border:1px solid #51482f;background:#17150e;color:var(--gold2);border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.08em}
+h1{font-size:clamp(44px,7vw,78px);line-height:.98;margin:18px 0 22px;letter-spacing:-.055em}
+h1 span{color:var(--gold)}
+.hero p{font-size:18px;color:var(--muted);max-width:650px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0}
+.note{font-size:12px;color:#737e8c}
+.visual{background:linear-gradient(145deg,#171a1f,#0b0e13);border:1px solid #2b3038;border-radius:28px;padding:25px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.chart{height:330px;position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(180deg,#10151b,#090c11)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:42px 42px}
+svg{position:absolute;inset:15px;width:calc(100% - 30px);height:calc(100% - 30px)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.stat{padding:14px;border:1px solid var(--line);border-radius:14px;background:#0d1117}
+.stat b{display:block;color:var(--gold2);font-size:20px}.stat small{color:var(--muted)}
+section{padding:72px 0}.sectionhead{max-width:720px;margin-bottom:32px}
+.eyebrow{color:var(--gold);font-weight:900;font-size:12px;letter-spacing:.15em;text-transform:uppercase}
+h2{font-size:40px;line-height:1.1;margin:9px 0 12px;letter-spacing:-.035em}
+.sectionhead p{color:var(--muted)}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.card{background:linear-gradient(145deg,#11161d,#0c1015);border:1px solid var(--line);border-radius:20px;padding:24px}
+.icon{font-size:25px}.card h3{margin:12px 0 7px}.card p{margin:0;color:var(--muted);font-size:14px}
+.settings{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px}
+.panel h3{margin-top:0;color:var(--gold2)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td{padding:11px 0;border-bottom:1px solid #1e252e}
+td:first-child{color:#aab3bf}td:last-child{text-align:right;font-weight:800}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.stepnum{color:var(--gold);font-size:13px;font-weight:900}
+.step h3{margin:6px 0}.step p{color:var(--muted);font-size:14px}
+.warning{border:1px solid #5a4930;background:#17130c;border-radius:18px;padding:18px;color:#c7b88f;font-size:13px}
+.cta{background:linear-gradient(135deg,#19150c,#0e1116);border:1px solid #4b4026;border-radius:28px;padding:50px;text-align:center}
+.cta p{color:var(--muted);max-width:650px;margin:10px auto 25px}
+footer{padding:35px 0 50px;border-top:1px solid var(--line);color:#788290;font-size:13px}
+.footerin{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.telegram{color:#66bfff;font-weight:800}
+@media(max-width:850px){
+ .hero{grid-template-columns:1fr;padding-top:55px}.features{grid-template-columns:1fr}.settings{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}
+ .navlinks{display:none}h1{font-size:52px}.cta{padding:32px 20px}
+}
+@media(max-width:520px){.steps{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.hero{gap:25px}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="container navin">
+    <div class="logo">RMD <span>TAGAR</span></div>
+    <div class="navlinks">
+      <a href="#features">Features</a><a href="#settings">Settings</a><a href="#how">How It Works</a><a href="#exness">Exness</a><a href="#contact">Contact</a>
+    </div>
+    <a class="btn gold" href="https://t.me/tags512" target="_blank">GET THE ROBOT →</a>
+  </div>
+</nav>
+
+<main>
+<section class="hero container">
+  <div>
+    <div class="badge">MT5 • XAUUSD • AUTOMATED EA</div>
+    <h1>TRADE GOLD.<br><span>LET THE EA WORK.</span></h1>
+    <p>Meet <strong>GODS GIFT RMD TAGAR</strong> — an automated MetaTrader 5 Expert Advisor built around Fibonacci retracement, M5 candle confirmation, percentage-risk lot sizing, fixed SL/TP and trailing-stop management.</p>
+    <div class="actions">
+      <a class="btn gold" href="https://t.me/tags512" target="_blank">✈ GET ROBOT ON TELEGRAM</a>
+      <a class="btn dark" href="#settings">VIEW ALL SETTINGS</a><a class="btn dark" href="https://one.exnessonelink.com/a/vrvcqn2wfd" target="_blank">OPEN EXNESS</a>
+    </div>
+    <div class="note">Works on MetaTrader 5 on PC or laptop. Mobile is for monitoring/mirroring only.</div>
+  </div>
+  <div class="visual">
+    <div class="chart">
+      <div class="grid"></div>
+      <svg viewBox="0 0 500 300" preserveAspectRatio="none" aria-label="Decorative gold trading chart">
+        <polyline points="0,235 45,220 80,245 120,185 160,205 205,140 245,165 285,105 325,130 365,70 405,95 455,38 500,58" fill="none" stroke="#e7b84b" stroke-width="4"/>
+        <line x1="0" y1="155" x2="500" y2="155" stroke="#ffffff22" stroke-dasharray="7 8"/>
+        <line x1="0" y1="105" x2="500" y2="105" stroke="#ffffff16" stroke-dasharray="7 8"/>
+      </svg>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>1%</b><small>Default risk/trade</small></div>
+      <div class="stat"><b>0.618</b><small>Fib retracement</small></div>
+      <div class="stat"><b>M5</b><small>Entry confirmation</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+<div class="container">
+  <div class="sectionhead"><div class="eyebrow">Built into the EA</div><h2>Simple rules. Automated execution.</h2><p>The script you provided uses a focused set of technical conditions and trade-management controls rather than requiring manual order placement.</p></div>
+  <div class="features">
+    <div class="card"><div class="icon">📐</div><h3>Fibonacci Entry</h3><p>Uses M15 high/low structure over the configured lookback and calculates the 0.618 retracement level by default.</p></div>
+    <div class="card"><div class="icon">🕯️</div><h3>M5 Confirmation</h3><p>Buy entries require the current M5 candle to be bullish. Sell entries use the opposite side of the Fibonacci condition.</p></div>
+    <div class="card"><div class="icon">⚖️</div><h3>Risk-Based Lots</h3><p>Lot size is calculated from account equity and the selected RiskPercent using the symbol's tick size and tick value.</p></div>
+    <div class="card"><div class="icon">🛡️</div><h3>SL & TP</h3><p>Automatically applies the configured stop loss and take profit to positions managed by the EA.</p></div>
+    <div class="card"><div class="icon">📈</div><h3>Trailing Stop</h3><p>Once profit passes the trailing-start threshold, the EA can progressively move the stop loss.</p></div>
+    <div class="card"><div class="icon">🔢</div><h3>Trade Limit</h3><p>Limits the number of open positions on the current symbol according to MaxTrades.</p></div>
+  </div>
+</div>
+</section>
+
+<section id="settings">
+<div class="container">
+  <div class="sectionhead"><div class="eyebrow">Transparent settings</div><h2>Everything important is visible.</h2><p>These values match the script supplied for this landing page.</p></div>
+  <div class="settings">
+    <div class="panel">
+      <h3>Trade Management</h3>
+      <table>
+        <tr><td>Stop Loss</td><td>10,000 points</td></tr>
+        <tr><td>Take Profit</td><td>15,000 points</td></tr>
+        <tr><td>Trailing Start</td><td>2,000 points</td></tr>
+        <tr><td>Trailing Stop</td><td>2,000 points</td></tr>
+        <tr><td>Trailing Step</td><td>500 points</td></tr>
+        <tr><td>Risk Per Trade</td><td>1.0%</td></tr>
+        <tr><td>Maximum Open Trades</td><td>2</td></tr>
+      </table>
+    </div>
+    <div class="panel">
+      <h3>Entry Logic</h3>
+      <table>
+        <tr><td>Fibonacci Level</td><td>0.618</td></tr>
+        <tr><td>Structure Timeframe</td><td>M15</td></tr>
+        <tr><td>Fib Lookback</td><td>3 bars</td></tr>
+        <tr><td>Entry Confirmation</td><td>M5 candle</td></tr>
+        <tr><td>Buy Candle</td><td>Bullish</td></tr>
+        <tr><td>Sell Condition</td><td>Below Fib level</td></tr>
+        <tr><td>Trade Comment</td><td>GODS GIFT</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="exness">
+<div class="container">
+  <div class="cta">
+    <div class="eyebrow">Broker access</div>
+    <h2>Need an Exness account?</h2>
+    <p>If you want to use Exness for testing or trading, you can register through my referral link below.</p>
+    <a class="btn gold" href="https://one.exnessonelink.com/a/vrvcqn2wfd" target="_blank">OPEN EXNESS ACCOUNT →</a>
+    <div class="note" style="margin-top:14px">Please review Exness account types, trading conditions and risks before trading.</div>
+  </div>
+</div>
+</section>
+
+<section id="how">
+<div class="container">
+  <div class="sectionhead"><div class="eyebrow">Getting started</div><h2>From setup to monitoring.</h2></div>
+  <div class="steps">
+    <div class="card step"><div class="stepnum">01 — CONTACT</div><h3>Message Telegram</h3><p>Tap the button below and contact <strong>@tags512</strong> directly for the robot and setup instructions.</p></div>
+    <div class="card step"><div class="stepnum">02 — MT5</div><h3>Install on PC/Laptop</h3><p>Install MetaTrader 5 on your Windows PC or laptop and place the EA in the correct Experts folder.</p></div>
+    <div class="card step"><div class="stepnum">03 — TEST</div><h3>Start Small</h3><p>Test the EA on a demo or suitable cent account first. Check execution, spread, lot sizing and broker conditions.</p></div>
+    <div class="card step"><div class="stepnum">04 — MONITOR</div><h3>Use Mobile as Mirror</h3><p>The EA itself runs on the PC/laptop. Your MT5 mobile app can be used to monitor the trading account.</p></div>
+  </div>
+</div>
+</section>
+
+<section>
+<div class="container">
+  <div class="warning"><strong>Risk notice:</strong> Automated trading involves substantial risk and losses are possible. The displayed settings are the EA's configured parameters, not a promise of profit. Test thoroughly before using real funds. Broker execution, spread, contract specifications and account type can affect results.</div>
+</div>
+</section>
+
+<section id="contact">
+<div class="container">
+  <div class="cta">
+    <div class="eyebrow">Direct access</div>
+    <h2>Want the GODS GIFT RMD TAGAR?</h2>
+    <p>Go directly to Telegram and message us. Ask about the robot, setup, testing and the current version available.</p>
+    <a class="btn gold" href="https://t.me/tags512" target="_blank">✈ TELEGRAM @tags512</a>
+  </div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="container footerin">
+  <div>© 2026 <strong>GODS GIFT RMD TAGAR</strong> • GODS GIFT • <a class="telegram" href="https://one.exnessonelink.com/a/vrvcqn2wfd" target="_blank">Exness Referral</a></div>
+  <div>MT5 PC/Laptop EA • Mobile monitoring only • <a class="telegram" href="https://t.me/tags512" target="_blank">@tags512</a></div>
+</div>
+</footer>
+</body>
+</html>
